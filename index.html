@@ -18,40 +18,36 @@
     position: relative;
   }
 
-  /* floating hearts bg */
-  .bg-hearts {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  }
   .bh {
-    position: absolute;
-    font-size: 1.4rem;
+    position: fixed;
     opacity: 0;
+    pointer-events: none;
     animation: floatUp linear infinite;
+    z-index: 0;
   }
   @keyframes floatUp {
-    0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
-    10%  { opacity: .35; }
-    90%  { opacity: .25; }
-    100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: .3; }
+    90%  { opacity: .2; }
+    100% { transform: translateY(-110vh); opacity: 0; }
   }
 
-  /* CARD */
   .card {
     position: relative; z-index: 1;
     background: #fff;
     border-radius: 28px;
-    padding: 3.2rem 3rem 2.8rem;
-    max-width: 420px;
-    width: 90%;
+    padding: 2.8rem 2.4rem 2.4rem;
+    max-width: 400px;
+    width: 92%;
     text-align: center;
     box-shadow: 0 8px 60px rgba(255,100,130,.18), 0 2px 12px rgba(0,0,0,.06);
     border: 1.5px solid rgba(255,150,170,.25);
   }
 
   .bear {
-    font-size: 5.5rem;
+    font-size: 5rem;
     line-height: 1;
-    margin-bottom: .6rem;
+    margin-bottom: .5rem;
     display: block;
     animation: bearBounce 2s ease-in-out infinite;
   }
@@ -60,33 +56,23 @@
     50%      { transform: translateY(-8px) rotate(3deg); }
   }
 
-  .question {
-    font-size: 1.75rem;
-    color: #2a1a1a;
-    line-height: 1.3;
-    margin-bottom: .5rem;
-  }
+  .question { font-size: 1.7rem; color: #2a1a1a; line-height: 1.3; margin-bottom: .4rem; }
   .question span { color: #ff4d6d; }
+  .sub { font-size: .88rem; color: #bbb; margin-bottom: 1.8rem; font-style: italic; }
 
-  .sub {
-    font-size: .92rem;
-    color: #bbb;
-    margin-bottom: 2.2rem;
-    font-style: italic;
-  }
-
-  /* BUTTONS WRAPPER */
-  .btns {
+  /* Button row — YES and NO side by side */
+  .btn-row {
     display: flex;
-    gap: 1.2rem;
+    gap: 1rem;
     justify-content: center;
     align-items: center;
+    margin-bottom: 1.2rem;
     position: relative;
-    min-height: 60px;
+    min-height: 56px;
   }
 
   .btn-yes {
-    padding: .85rem 2.4rem;
+    padding: .85rem 2.2rem;
     background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
     color: #fff;
     border: none;
@@ -96,39 +82,33 @@
     cursor: pointer;
     box-shadow: 0 4px 18px rgba(255,77,109,.35);
     transition: transform .15s, box-shadow .15s;
+    flex-shrink: 0;
   }
-  .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 24px rgba(255,77,109,.5); }
+  .btn-yes:hover { transform: scale(1.07); }
   .btn-yes:active { transform: scale(.97); }
 
-  .btn-no {
-    padding: .85rem 2.4rem;
+  /* NO is fixed on screen, but starts RIGHT next to YES */
+  #noBtn {
+    position: fixed;
+    padding: .85rem 2.2rem;
     background: #fff;
-    color: #999;
+    color: #aaa;
     border: 1.5px solid #ddd;
     border-radius: 999px;
     font-size: 1.1rem;
     font-family: Georgia, serif;
     cursor: pointer;
-    position: absolute;
-    transition: font-size .3s;
-    white-space: nowrap;
-    user-select: none;
+    z-index: 10;
+    touch-action: none;
+    /* JS positions it next to YES on load */
   }
 
-  /* tease messages */
-  .tease {
-    font-size: .88rem;
-    color: #ff4d6d;
-    margin-top: 1rem;
-    min-height: 1.3em;
-    font-style: italic;
-    transition: opacity .3s;
-  }
+  .tease { font-size: .88rem; color: #ff4d6d; min-height: 1.4em; font-style: italic; }
 
   /* YES screen */
   #yes-screen {
     display: none;
-    position: fixed; inset: 0; z-index: 10;
+    position: fixed; inset: 0; z-index: 20;
     background: linear-gradient(160deg, #ff4d6d, #ff8fa3 60%, #ffc2cc);
     align-items: center;
     justify-content: center;
@@ -139,158 +119,154 @@
   #yes-screen.show { display: flex; animation: popIn .5s cubic-bezier(.22,1,.36,1); }
   @keyframes popIn { from{opacity:0;transform:scale(.85)} to{opacity:1;transform:scale(1)} }
 
-  .yes-emoji { font-size: 6rem; margin-bottom: 1rem; animation: spin 1s ease-out; }
-  @keyframes spin { from{transform:rotate(-20deg) scale(.5)} to{transform:rotate(0deg) scale(1)} }
+  .yes-emoji { font-size: 6rem; margin-bottom: 1rem; animation: spinIn .6s ease-out; }
+  @keyframes spinIn { from{transform:rotate(-20deg) scale(.4)} to{transform:rotate(0) scale(1)} }
+  .yes-title { font-size: 2.5rem; color: #fff; margin-bottom: .7rem; }
+  .yes-sub { font-size: 1.05rem; color: rgba(255,255,255,.9); line-height: 1.75; max-width: 320px; font-style: italic; }
 
-  .yes-title {
-    font-size: 2.6rem;
-    color: #fff;
-    margin-bottom: .7rem;
-    text-shadow: 0 2px 12px rgba(0,0,0,.1);
-  }
-  .yes-sub {
-    font-size: 1.1rem;
-    color: rgba(255,255,255,.88);
-    line-height: 1.7;
-    max-width: 340px;
-    font-style: italic;
-  }
-
-  /* confetti */
-  .cf {
-    position: fixed;
-    width: 10px; height: 10px;
-    border-radius: 2px;
-    pointer-events: none;
-    z-index: 20;
-    animation: cfFall 1.4s forwards;
-  }
-  @keyframes cfFall {
-    0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
-    100% { opacity: 0; transform: translateY(260px) rotate(800deg) scale(.3); }
-  }
+  .cf { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 30; animation: cfFall 1.4s forwards; }
+  @keyframes cfFall { 0%{opacity:1;transform:translateY(0) rotate(0)} 100%{opacity:0;transform:translateY(260px) rotate(800deg)} }
 </style>
 </head>
 <body>
 
-<!-- bg hearts -->
-<div class="bg-hearts" id="bgHearts"></div>
-
-<!-- MAIN CARD -->
-<div class="card" id="mainCard">
+<div class="card">
   <span class="bear" id="bear">🐻</span>
   <h1 class="question">Do you <span>love</span> me?</h1>
-  <p class="sub">Think carefully before answering… 👀</p>
-
-  <div class="btns" id="btnsWrap">
+  <p class="sub">Think carefully… 👀</p>
+  <div class="btn-row">
+    <!-- invisible YES placeholder so card stays same size -->
     <button class="btn-yes" onclick="sayYes()">Yes 💖</button>
-    <button class="btn-no" id="noBtn"
-      onmouseenter="runAway()"
-      ontouchstart="runAway()">No</button>
+    <!-- NO placeholder (same size, invisible) keeps layout -->
+    <div id="noPlaceholder" style="width:120px;height:52px;flex-shrink:0;"></div>
   </div>
-
-  <div class="tease" id="tease"></div>
+  <div class="tease" id="tease">Try clicking No… if you can! 😏</div>
 </div>
 
-<!-- YES SCREEN -->
+<!-- NO floats on screen -->
+<button id="noBtn"
+  ontouchstart="runAway(event)"
+  onmouseenter="runAway(event)">No 🙅</button>
+
 <div id="yes-screen">
   <div class="yes-emoji">🥰</div>
   <h2 class="yes-title">I knew it! 💖</h2>
-  <p class="yes-sub">I love you too — so much more than you'll ever know. Thank you for choosing me, every single day. 💕</p>
+  <p class="yes-sub">I love you too — so much more than you'll ever know.<br>Thank you for choosing me, every single day. 💕</p>
 </div>
 
 <script>
-  // -- background hearts --
-  var heartEmojis = ['💕','💗','🌹','✨','💖','🌸','💓'];
-  var bgWrap = document.getElementById('bgHearts');
-  for (var i = 0; i < 20; i++) {
+  // floating hearts
+  var hEmojis = ['💕','💗','🌹','✨','💖','🌸','💓'];
+  for (var i = 0; i < 18; i++) {
     var h = document.createElement('div');
     h.className = 'bh';
-    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.textContent = hEmojis[Math.floor(Math.random() * hEmojis.length)];
     h.style.left = (Math.random() * 100) + '%';
     h.style.bottom = '-60px';
-    h.style.fontSize = (.8 + Math.random() * 1.4) + 'rem';
-    h.style.animationDuration = (6 + Math.random() * 10) + 's';
+    h.style.fontSize = (.9 + Math.random() * 1.1) + 'rem';
+    h.style.animationDuration = (7 + Math.random() * 9) + 's';
     h.style.animationDelay = (Math.random() * 10) + 's';
-    bgWrap.appendChild(h);
+    document.body.appendChild(h);
   }
 
-  // -- NO button run-away logic --
   var noBtn = document.getElementById('noBtn');
+  var placeholder = document.getElementById('noPlaceholder');
   var tease = document.getElementById('tease');
-  var attempts = 0;
   var bearEl = document.getElementById('bear');
+  var attempts = 0;
+  var placed = false;
+
+  // Position NO button exactly over the placeholder (next to YES)
+  function snapToPlaceholder() {
+    var r = placeholder.getBoundingClientRect();
+    noBtn.style.transition = 'none';
+    noBtn.style.left = r.left + 'px';
+    noBtn.style.top  = r.top  + 'px';
+    noBtn.style.width = r.width + 'px';
+    noBtn.style.height = r.height + 'px';
+    placed = true;
+  }
+
+  // Wait for layout then place NO
+  window.addEventListener('load', function() {
+    setTimeout(snapToPlaceholder, 80);
+  });
+  window.addEventListener('resize', function() {
+    if (attempts === 0) snapToPlaceholder();
+  });
 
   var teaseLines = [
     "Nope! Try again 😏",
     "Too slow! 😂",
     "Nah ah ah! 🙅",
-    "The button said NO to you! 😄",
-    "It's running away from that answer! 💨",
-    "Keep trying… maybe? 🤭",
-    "The button knows the truth! 💕",
-    "You can't catch it! 😂",
-    "Your heart says yes, we all know it! 💖",
-    "Fine, I'll keep running forever! 🏃"
+    "Scared of that answer! 😄",
+    "Running from the truth! 💨",
+    "Keep trying… 🤭",
+    "The button knows! 💕",
+    "Can't catch it! 😂",
+    "Your heart says YES! 💖",
+    "I'll run forever! 🏃💨"
   ];
-
   var bears = ['🐻','🥺','😢','😭','🙏'];
 
-  function runAway() {
+  function runAway(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
     attempts++;
 
-    // shrink NO button slightly more each time (min size)
-    var newSize = Math.max(0.65, 1.1 - attempts * 0.06);
-    noBtn.style.fontSize = newSize + 'rem';
-
-    // update bear face
-    var bearIdx = Math.min(attempts, bears.length - 1);
-    bearEl.textContent = bears[bearIdx];
-
-    // show tease message
+    bearEl.textContent = bears[Math.min(attempts, bears.length - 1)];
     tease.textContent = teaseLines[Math.min(attempts - 1, teaseLines.length - 1)];
 
-    // move NO button to random spot within the card
-    var wrap = document.getElementById('btnsWrap');
-    var wrapRect = wrap.getBoundingClientRect();
-    var cardRect = document.getElementById('mainCard').getBoundingClientRect();
+    // shrink NO a little each time
+    var fs = Math.max(0.65, 1.1 - attempts * 0.05);
+    noBtn.style.fontSize = fs + 'rem';
 
-    // position relative to viewport, keep within card bounds
-    var maxX = cardRect.width - 120;
-    var maxY = cardRect.height - 60;
+    // get YES button position to avoid landing on it
+    var yesBtn = document.querySelector('.btn-yes');
+    var yr = yesBtn.getBoundingClientRect();
+    var yesCX = yr.left + yr.width / 2;
+    var yesCY = yr.top  + yr.height / 2;
 
-    var rx = cardRect.left + 20 + Math.random() * (maxX - 40);
-    var ry = cardRect.top  + 20 + Math.random() * (maxY - 40);
+    var bw = noBtn.offsetWidth  || 120;
+    var bh = noBtn.offsetHeight || 52;
+    var margin = 20;
+    var maxX = window.innerWidth  - bw - margin;
+    var maxY = window.innerHeight - bh - margin;
 
-    noBtn.style.position = 'fixed';
-    noBtn.style.left = rx + 'px';
-    noBtn.style.top  = ry + 'px';
-    noBtn.style.zIndex = 5;
-    noBtn.style.transition = 'left .2s ease, top .2s ease, font-size .3s';
+    var nx, ny, tries = 0;
+    do {
+      nx = margin + Math.random() * (maxX - margin);
+      ny = margin + Math.random() * (maxY - margin);
+      tries++;
+      // make sure it's not landing right on top of YES button
+      var tooCloseX = Math.abs((nx + bw/2) - yesCX) < 100;
+      var tooCloseY = Math.abs((ny + bh/2) - yesCY) < 60;
+    } while (tries < 30 && tooCloseX && tooCloseY);
+
+    noBtn.style.transition = 'left .18s ease, top .18s ease, font-size .3s';
+    noBtn.style.left = nx + 'px';
+    noBtn.style.top  = ny + 'px';
+    noBtn.style.width  = '';
+    noBtn.style.height = '';
   }
 
   function sayYes() {
-    // confetti burst
-    var colors = ['#ff4d6d','#ffd97d','#7effa0','#ffb4c8','#fff'];
-    for (var i = 0; i < 40; i++) {
-      (function(delay) {
+    var colors = ['#ff4d6d','#ffd97d','#7effa0','#ffb4c8','#fff','#ff8fa3'];
+    for (var i = 0; i < 45; i++) {
+      (function(d) {
         setTimeout(function() {
           var c = document.createElement('div');
           c.className = 'cf';
           c.style.left = (Math.random() * window.innerWidth) + 'px';
           c.style.top  = (Math.random() * window.innerHeight * .5) + 'px';
           c.style.background = colors[Math.floor(Math.random() * colors.length)];
-          c.style.animationDelay = (Math.random() * .3) + 's';
           document.body.appendChild(c);
-          setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 1700);
-        }, delay);
-      })(i * 35);
+          setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 1800);
+        }, d);
+      })(i * 30);
     }
-
-    // show yes screen
     setTimeout(function() {
       document.getElementById('yes-screen').classList.add('show');
-    }, 200);
+    }, 250);
   }
 </script>
 </body>
